@@ -376,7 +376,7 @@ void measure_offsets() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
-void auton() {
+void auton_left() {
   // --- Setup ---
   chassis.pid_targets_reset();                // Zero out PID targets before starting a fresh motion
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Hold position when stopped, for repeatable stops between moves
@@ -402,7 +402,7 @@ void auton() {
 
   // --- Drive to first scoring location ---
   chassis.pid_drive_set(14_in, 127);
-  pros::delay(380);
+  pros::delay(500);
   chassis.pid_turn_set(90_deg, 90);           // Turn to face the scoring zone (absolute heading, not relative)
   pros::delay(500);
   chassis.pid_drive_set(35_in, 90);           // Slower approach speed for accuracy on the final approach
@@ -411,29 +411,29 @@ void auton() {
   // --- Score: move lift, release goal ---
   lift1.move_relative(2*360, 60);
   lift2.move_relative(2*360, 60);
-  pros::delay(300);
+  pros::delay(700);
   clar.set_value(false);                      // Open clamp, releasing the goal
-  pros::delay(300);
+  pros::delay(700);
 
   // --- Back off and reposition for second goal ---
   chassis.pid_drive_set(-20_in, 127);
   pros::delay(400);
   chassis.pid_turn_set(43_deg, 90);
   pros::delay(500);
-  chassis.pid_drive_set(26_in, 90);
-  pros::delay(800);
+  chassis.pid_drive_set(25_in, 127);
+  pros::delay(700);
 
   // --- Grab second mobile goal ---
   clar.set_value(true);                       // Close clamp onto second goal
-  pros::delay(500);
+  pros::delay(700);
   lift1.move_relative(-4*360, 100);           // Larger tilt (4 rotations)
   lift2.move_relative(-4*360, 100);
   pros::delay(300);
 
   // --- Drive to second scoring location ---
-  chassis.pid_drive_set(-26_in, 127);
-  pros::delay(800);
-  chassis.pid_turn_set(90_deg, 90);
+  chassis.pid_drive_set(-25_in, 127);
+  pros::delay(900);
+  chassis.pid_turn_set(90_deg, 70);
   pros::delay(500);
   chassis.pid_drive_set(30_in, 80);
   pros::delay(1250);
@@ -441,15 +441,27 @@ void auton() {
   pros::delay(100);
 
   // --- Score second goal ---
-  lift1.move_relative(2*360, 70);
-  lift2.move_relative(2*360, 70);
-  pros::delay(600);
+  lift1.move_relative(4*360, 100);
+  lift2.move_relative(4*360, 100);
+  pros::delay(900);
   clar.set_value(false);
   pros::delay(300);
 
   // --- Back away ---
   chassis.pid_drive_set(-20_in, 127);
-  lift1.move_relative(-3*360, 70);
-  lift2.move_relative(-3*360, 70);
   pros::delay(200);
+}
+
+void auton_right() {
+  chasis.pid_targets_reset();                // Zero out PID targets before starting a fresh motion
+  chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Hold position when stopped, for repeatable stops between moves
+
+  
+}
+
+void skills_auton() {
+  chassis.pid_targets_reset();                // Zero out PID targets before starting a fresh motion
+  chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Hold position when stopped, for repeatable stops between moves
+
+
 }
