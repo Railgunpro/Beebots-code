@@ -63,9 +63,10 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Right\n\nRight side auton", right_auton},
-      {"Left\n\nLeft side auton", left_auton},
-      {"Skills\n\nSkills run", skills_auton},
+      {"Auton\n\nDefault auton", auton},
+      // {"Right\n\nRight side auton", right_auton},
+      // {"Left\n\nLeft side auton", left_auton},
+      // {"Skills\n\nSkills run", skills_auton},
   });
 
   // Initialize chassis and auton selector
@@ -261,7 +262,7 @@ void opcontrol() {
       lift2.move(0);
     }
 
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2) || (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1))){
+    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2) || (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1))){
       clar_open = !clar_open;
       clar.set_value(clar_open);
       pros::delay(250);
