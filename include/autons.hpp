@@ -2,7 +2,9 @@
 
 void default_constants();
 
-void auton();
+void auton_left();
+void auton_right();
+void skills_auton();
 void drive_example();
 void turn_example();
 void drive_and_turn();

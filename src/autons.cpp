@@ -453,7 +453,7 @@ void auton_left() {
 }
 
 void auton_right() {
-  chasis.pid_targets_reset();                // Zero out PID targets before starting a fresh motion
+  chassis.pid_targets_reset();                // Zero out PID targets before starting a fresh motion
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Hold position when stopped, for repeatable stops between moves
 
   
@@ -463,5 +463,74 @@ void skills_auton() {
   chassis.pid_targets_reset();                // Zero out PID targets before starting a fresh motion
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Hold position when stopped, for repeatable stops between moves
 
+  // --- Grab first mobile goal and tilt lift back ---
+  clar.set_value(true);                       // Close clamp onto the mobile goal
+  pros::delay(200);
+  lift1.move_relative(-2*360, 100);           // Tilt lift arms back 2 full rotations (clearing the goal off the ground)
+  lift2.move_relative(-2*360, 100);
+  pros::delay(800);
+
+  // --- Wiggle maneuver (likely to free the goal from a stack or wall) ---
+  chassis.pid_drive_set(-5_in, 127);
+  pros::delay(300);
+  chassis.pid_drive_set(4_in, 127);
+  pros::delay(300);
+  chassis.pid_drive_set(-8_in, 127);
+  pros::delay(400);
+  chassis.pid_drive_set(4_in, 127);
+  pros::delay(300);
+  chassis.pid_drive_set(-10_in, 127);
+  pros::delay(700);
+
+  // --- Drive to first scoring location ---
+  chassis.pid_drive_set(14_in, 127);
+  pros::delay(500);
+  chassis.pid_turn_set(90_deg, 90);           // Turn to face the scoring zone (absolute heading, not relative)
+  pros::delay(500);
+  chassis.pid_drive_set(35_in, 90);           // Slower approach speed for accuracy on the final approach
+  pros::delay(1000);
+
+  // --- Score: move lift, release goal ---
+  lift1.move_relative(2*360, 60);
+  lift2.move_relative(2*360, 60);
+  pros::delay(700);
+  clar.set_value(false);                      // Open clamp, releasing the goal
+  pros::delay(700);
+
+  // --- Back off and reposition for second goal ---
+  chassis.pid_drive_set(-20_in, 127);
+  pros::delay(400);
+  chassis.pid_turn_set(43_deg, 90);
+  pros::delay(500);
+  chassis.pid_drive_set(25_in, 127);
+  pros::delay(700);
+
+  // --- Grab second mobile goal ---
+  clar.set_value(true);                       // Close clamp onto second goal
+  pros::delay(700);
+  lift1.move_relative(-4*360, 100);           // Larger tilt (4 rotations)
+  lift2.move_relative(-4*360, 100);
+  pros::delay(300);
+
+  // --- Drive to second scoring location ---
+  chassis.pid_drive_set(-25_in, 127);
+  pros::delay(900);
+  chassis.pid_turn_set(90_deg, 70);
+  pros::delay(500);
+  chassis.pid_drive_set(30_in, 80);
+  pros::delay(1250);
+  chassis.pid_drive_set(-1_in, 10);
+  pros::delay(100);
+
+  // --- Score second goal ---
+  lift1.move_relative(4*360, 100);
+  lift2.move_relative(4*360, 100);
+  pros::delay(900);
+  clar.set_value(false);
+  pros::delay(300);
+
+  // --- Turn and drive to the next pin/cup ---
+  chassis.pid_drive_set(-20_in, 127);
+  pros::delay(200);
 
 }
