@@ -391,18 +391,22 @@ void auton() {
   // --- Wiggle maneuver (likely to free the goal from a stack or wall) ---
   chassis.pid_drive_set(-5_in, 127);
   pros::delay(300);
-  chassis.pid_drive_set(4_in, 127);
+  chassis.pid_drive_set(7_in, 127);
+  pros::delay(600);
+  chassis.pid_drive_set(-5_in, 127);
   pros::delay(300);
-  chassis.pid_drive_set(-8_in, 127);
-  pros::delay(400);
-  chassis.pid_drive_set(4_in, 127);
+  chassis.pid_drive_set(5_in, 127);
   pros::delay(300);
+  chassis.pid_drive_set(-14_in, 70);
+  pros::delay(600);
+  chassis.pid_drive_set(4_in, 127);
+  pros::delay(600);
   chassis.pid_drive_set(-10_in, 127);
   pros::delay(700);
 
   // --- Drive to first scoring location ---
-  chassis.pid_drive_set(14_in, 127);
-  pros::delay(500);
+  chassis.pid_drive_set(16_in, 127);
+  pros::delay(900);
   chassis.pid_turn_set(90_deg, 90);           // Turn to face the scoring zone (absolute heading, not relative)
   pros::delay(500);
   chassis.pid_drive_set(35_in, 90);           // Slower approach speed for accuracy on the final approach
@@ -420,8 +424,8 @@ void auton() {
   pros::delay(400);
   chassis.pid_turn_set(43_deg, 90);
   pros::delay(500);
-  chassis.pid_drive_set(25_in, 127);
-  pros::delay(700);
+  chassis.pid_drive_set(26_in, 80);
+  pros::delay(1100);
 
   // --- Grab second mobile goal ---
   clar.set_value(true);                       // Close clamp onto second goal
